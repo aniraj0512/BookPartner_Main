@@ -1,4 +1,5 @@
 package com.cg.repository;
 
-public class Stor {
+public class StroRepo {
+
 }

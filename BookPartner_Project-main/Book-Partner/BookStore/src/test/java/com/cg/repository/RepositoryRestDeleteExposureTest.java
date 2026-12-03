@@ -3,7 +3,7 @@ package com.cg.repository;
 import com.cg.entity.Discount;
 import com.cg.entity.Sales;
 import com.cg.entity.SalesId;
-import com.cg.entity.Store;
+import com.cg.entity.stores;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.rest.core.annotation.RestResource;
 
@@ -17,7 +17,7 @@ class RepositoryRestDeleteExposureTest {
     @Test
     void storeDeleteMethods_areNotExported() throws Exception {
         assertDeleteNotExported(StoreRepository.class, "deleteById", String.class);
-        assertDeleteNotExported(StoreRepository.class, "delete", Store.class);
+        assertDeleteNotExported(StoreRepository.class, "delete", stores.class);
         assertDeleteNotExported(StoreRepository.class, "deleteAllById", Iterable.class);
         assertDeleteNotExported(StoreRepository.class, "deleteAll", Iterable.class);
         assertDeleteNotExported(StoreRepository.class, "deleteAll");

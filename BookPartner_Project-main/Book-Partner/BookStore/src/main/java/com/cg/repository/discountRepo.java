@@ -1,4 +1,6 @@
 package com.cg.repository;
 
-public class discountRepo {
+public class discountRepo
+{
+
 }
