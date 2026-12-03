@@ -14,6 +14,12 @@ public class pageZeroController {
         model.addAttribute("pageTitle", "Book Partner Portal");
         return "page0";
     }
+    @GetMapping("/jobs")
+    @ResponseBody
+    public String openJobs() {
+
+        return "Pooja";
+    }
 
     @GetMapping("/stores")
     @ResponseBody
