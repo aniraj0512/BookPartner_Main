@@ -2,7 +2,7 @@ package com.cg.repository;
 
 import com.cg.entity.Sales;
 import com.cg.entity.SalesId;
-import com.cg.entity.Store;
+import com.cg.entity.stores;
 
 import jakarta.transaction.Transactional;
 
@@ -14,7 +14,6 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -50,12 +49,12 @@ public class SalesRepositoryTest {
         entityManager.flush();
 
         // re-insert stores
-        Store s1 = new Store();
+        stores s1 = new stores();
         s1.setStorId("6380"); s1.setStorName("Store One");
         s1.setCity("Seattle"); s1.setState("WA"); s1.setZip("98101");
         storeRepository.save(s1);
 
-        Store s2 = new Store();
+        stores s2 = new stores();
         s2.setStorId("7066"); s2.setStorName("Store Two");
         s2.setCity("Boston"); s2.setState("MA"); s2.setZip("02101");
         storeRepository.save(s2);

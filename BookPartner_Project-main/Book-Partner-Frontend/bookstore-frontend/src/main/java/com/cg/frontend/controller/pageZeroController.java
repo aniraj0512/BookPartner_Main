@@ -20,4 +20,12 @@ public class pageZeroController {
 
         return "Pooja";
     }
+
+    @GetMapping("/stores")
+    @ResponseBody
+    public String openStores() {
+        return "Aniket";
+    }
+
+
 }

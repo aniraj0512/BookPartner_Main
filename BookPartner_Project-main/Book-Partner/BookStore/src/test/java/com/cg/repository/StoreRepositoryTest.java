@@ -1,6 +1,6 @@
 package com.cg.repository;
 
-import com.cg.entity.Store;
+import com.cg.entity.stores;
 
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolationException;
@@ -38,8 +38,8 @@ public class StoreRepositoryTest {
     private DiscountRepository discountRepository;
 
     // Helper — builds a valid Store
-    private Store buildStore(String storId, String city, String state) {
-        Store s = new Store();
+    private stores buildStore(String storId, String city, String state) {
+        stores s = new stores();
         s.setStorId(storId);
         s.setStorName("Store " + storId);
         s.setStorAddress("123 Main St");
@@ -63,12 +63,12 @@ public class StoreRepositoryTest {
     // Test 1 — save and retrieve, all 6 fields must match
     @Test
     void testSave_thenFindById_allFieldsMatch() {
-        Store store = buildStore("6380", "Seattle", "WA");
+        stores store = buildStore("6380", "Seattle", "WA");
         storeRepository.save(store);
         entityManager.flush();
         entityManager.clear();
 
-        Optional<Store> result = storeRepository.findById("6380");
+        Optional<stores> result = storeRepository.findById("6380");
 
         assertTrue(result.isPresent());
         assertEquals("6380", result.get().getStorId());
@@ -86,7 +86,7 @@ public class StoreRepositoryTest {
         storeRepository.save(buildStore("1002", "Boston", "MA"));
         entityManager.flush();
 
-        List<Store> result = storeRepository.findByCity("Seattle");
+        List<stores> result = storeRepository.findByCity("Seattle");
 
         assertEquals(1, result.size());
         assertEquals("Seattle", result.get(0).getCity());
@@ -95,7 +95,7 @@ public class StoreRepositoryTest {
     // Test 3 — findByCity with no match returns empty list, not null
     @Test
     void testFindByCity_noMatch_returnsEmptyList() {
-        List<Store> result = storeRepository.findByCity("Tokyo");
+        List<stores> result = storeRepository.findByCity("Tokyo");
 
         assertNotNull(result);
         assertEquals(0, result.size());
@@ -108,7 +108,7 @@ public class StoreRepositoryTest {
         storeRepository.save(buildStore("1002", "Los Angeles", "CA"));
         entityManager.flush();
 
-        List<Store> result = storeRepository.findByState("WA");
+        List<stores> result = storeRepository.findByState("WA");
 
         assertEquals(1, result.size());
         assertEquals("WA", result.get(0).getState());
@@ -122,7 +122,7 @@ public class StoreRepositoryTest {
         storeRepository.save(buildStore("1003", "Spokane", "WA"));
         entityManager.flush();
 
-        List<Store> result = storeRepository.findByState("WA");
+        List<stores> result = storeRepository.findByState("WA");
 
         assertEquals(3, result.size());
         result.forEach(s -> assertEquals("WA", s.getState()));
@@ -136,7 +136,7 @@ public class StoreRepositoryTest {
         storeRepository.save(buildStore("1003", "Dallas", "TX"));
         entityManager.flush();
 
-        List<Store> result = (List<Store>) storeRepository.findAll();
+        List<stores> result = (List<stores>) storeRepository.findAll();
 
         assertEquals(3, result.size());
     }
@@ -159,7 +159,7 @@ public class StoreRepositoryTest {
     // Test 9 — @NotBlank on storId fires at flush
     @Test
     void testSave_nullStorId_throwsException() {
-        Store store = new Store();
+        stores store = new stores();
         store.setStorId(null);
         store.setStorName("Test");
         store.setState("WA");
@@ -171,7 +171,7 @@ public class StoreRepositoryTest {
     // Test 10 — @Size(max=2) on state fires for "WASHINGTON"
     @Test
     void testSave_stateLongerThan2_throwsException() {
-        Store store = buildStore("1001", "Seattle", "WASHINGTON");
+        stores store = buildStore("1001", "Seattle", "WASHINGTON");
 
         assertThrows(ConstraintViolationException.class, () -> {
             storeRepository.save(store);
