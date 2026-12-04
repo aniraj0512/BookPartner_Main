@@ -1,24 +1,40 @@
 package com.cg.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "stores")
 public class stores {
-    @Id
-    private int stor_id;
 
+    @Id
+    @Column(name = "stor_id", length = 4, nullable = false)
+    private String stor_id;
+
+    @Column(name = "stor_name", length = 40)
     private String stor_name;
-    private String stor_adress;
+
+    @Column(name = "stor_address", length = 40)
+    private String stor_address;
+
+    @Column(name = "city", length = 20)
     private String city;
+
+    @Column(name = "state", length = 2)
     private String state;
+
+    @Column(name = "zip", length = 5)
     private String zip;
 
-    public int getStor_id() {
+    public stores() {}
+
+    public String getStor_id() {
         return stor_id;
     }
 
-    public void setStor_id(int stor_id) {
+    public void setStor_id(String stor_id) {
         this.stor_id = stor_id;
     }
 
@@ -30,12 +46,12 @@ public class stores {
         this.stor_name = stor_name;
     }
 
-    public String getStor_adress() {
-        return stor_adress;
+    public String getStor_address() {
+        return stor_address;
     }
 
-    public void setStor_adress(String stor_adress) {
-        this.stor_adress = stor_adress;
+    public void setStor_address(String stor_address) {
+        this.stor_address = stor_address;
     }
 
     public String getCity() {
@@ -61,6 +77,4 @@ public class stores {
     public void setZip(String zip) {
         this.zip = zip;
     }
-
-
 }
